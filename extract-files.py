@@ -235,6 +235,12 @@ blob_fixups = {
         .call(blob_fixup_cryptoeng_permissions_xml),
     'odm/etc/vintf/manifest/manifest_oplus_cryptoeng.xml': blob_fixup()
         .call(blob_fixup_cryptoeng_manifest),
+    # NUL-padded to the original 27 bytes; see sm8850-common for the /my_* rationale.
+    'odm/bin/hw/vendor.oplus.hardware.cryptoeng@1.0-service': blob_fixup()
+        .binary_regex_replace(
+            rb'/my_product/vendor/firmware',
+            b'/vendor/firmware' + b'\0' * 11,
+        ),
     'odm/lib64/libAncHumanSegFigureFusion.so': blob_fixup()
         .clear_symbol_version('AHardwareBuffer_acquire')
         .clear_symbol_version('AHardwareBuffer_allocate')
