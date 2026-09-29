@@ -1,3 +1,7 @@
 # Camera
-user=_app seinfo=platform name=com.oplus.camera domain=opluscamera_app type=opluscamera_app_data_file levelFrom=all
+user=_app seinfo=platform name=com.oplus.camera domain=opluscamera_app type=opluscamera_app_data_file
 user=_app seinfo=platform name=com.oplus.aiunit domain=aiunit_app type=aiunit_app_data_file levelFrom=all
+
+# The build platform-signs OppoGallery2, while stock ships it as a privileged
+# OPlus-signed app. Keep its stock priv_app isolation and app-data labeling.
+user=_app seinfo=platform isPrivApp=true name=com.oneplus.gallery domain=priv_app type=privapp_data_file levelFrom=user

@@ -4,3 +4,11 @@
 # rule already in-tree (sepolicy/vendor/system_app.te). Kept in the vendor dir
 # (not private/) so the vendor-defined service type is in scope at policy link.
 allow priv_app vendor_hal_cryptoeng_oplus_service:service_manager find;
+
+# OppoGallery2 is restored to its stock priv_app domain above. Preserve the
+# Gallery AI editor permissions that this port previously attached to the
+# platform_app domain after platform resigning.
+allow priv_app vendor_qdsp_device:chr_file { ioctl read };
+dontaudit priv_app vendor_qdsp_device:chr_file open;
+allow priv_app vendor_file:dir watch;
+allow priv_app same_process_hal_file:file { execute read open getattr map };

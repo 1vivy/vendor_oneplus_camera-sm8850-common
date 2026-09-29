@@ -1,0 +1,7 @@
+# Stock OppoGallery2 opens Camera's deferred-capture quick image through the
+# camera.gallery.cache.fileprovider grant before the full HEIF is finalized.
+allow priv_app opluscamera_app_data_file:file { read getattr open };
+
+# Gallery/editor stock code checks Oplus touch/display properties while setting
+# up AI editor/HDR pipelines.
+get_prop(priv_app, system_oplus_touch_prop)
